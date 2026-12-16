@@ -7,8 +7,8 @@ export default async function AdminHomePage() {
     <section>
       <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
       <p className="mt-2 text-slate-600">
-        Login admin berhasil. Pengelolaan konten akan ditambahkan pada fase
-        berikutnya.
+        Gunakan menu Technologies untuk mengelola teknologi yang tersedia bagi
+        project.
       </p>
     </section>
   );
