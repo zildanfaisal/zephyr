@@ -1,0 +1,38 @@
+{
+  "name": "zephyr",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "postinstall": "prisma7 generate",
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma7 generate",
+    "db:migrate": "prisma7 migrate dev",
+    "db:seed": "prisma7 db seed"
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcrypt": "^6.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Profile {
+  id          Int      @id @default(1)
+  fullName    String
+  headlineIdn String
+  headlineEn  String
+  aboutIdn    String   @db.Text
+  aboutEn     String   @db.Text
+  photoUrl    String?
+  cvUrl       String?
+  email       String
+  githubUrl   String?
+  linkedinUrl String?
+  whatsapp    String?
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id             Int                 @id @default(autoincrement())
+  slug           String              @unique
+  titleIdn       String
+  titleEn        String
+  summaryIdn     String              @db.Text
+  summaryEn      String              @db.Text
+  descriptionIdn String              @db.Text
+  descriptionEn  String              @db.Text
+  roleIdn        String?
+  roleEn         String?
+  thumbnailUrl   String?
+  demoUrl        String?
+  repoUrl        String?
+  isFeatured     Boolean             @default(false)
+  isPublished    Boolean             @default(false)
+  sortOrder      Int                 @default(0)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  images         ProjectImage[]
+  technologies   ProjectTechnology[]
+}
+
+model ProjectImage {
+  id         Int     @id @default(autoincrement())
+  projectId  Int
+  imageUrl   String
+  captionIdn String?
+  captionEn  String?
+  sortOrder  Int     @default(0)
+  project    Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+enum TechCategory {
+  FRONTEND
+  BACKEND
+  DATABASE
+  TOOLS
+}
+
+model Technology {
+  id        Int                 @id @default(autoincrement())
+  name      String              @unique
+  category  TechCategory
+  iconUrl   String?
+  sortOrder Int                 @default(0)
+  projects  ProjectTechnology[]
+}
+
+model ProjectTechnology {
+  projectId    Int
+  technologyId Int
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, technologyId])
+}
+
+model Experience {
+  id             Int       @id @default(autoincrement())
+  company        String
+  positionIdn    String
+  positionEn     String
+  descriptionIdn String    @db.Text
+  descriptionEn  String    @db.Text
+  startDate      DateTime  @db.Date
+  endDate        DateTime? @db.Date
+  sortOrder      Int       @default(0)
+}

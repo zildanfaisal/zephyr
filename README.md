@@ -1,0 +1,29 @@
+# Zephyr
+
+Website portofolio pribadi Zildan, dibuat dengan Next.js, TypeScript, Tailwind CSS, Prisma, dan MariaDB.
+
+## Menjalankan lokal
+
+1. Salin `.env.example` menjadi `.env`, lalu isi nilai lokal untuk `DB_ROOT_PASSWORD`, `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `AUTH_SECRET`. Pastikan password pada `DATABASE_URL` sama dengan `DB_ROOT_PASSWORD`.
+2. Jalankan database:
+
+   ```bash
+   docker compose up -d db
+   ```
+
+3. Terapkan migrasi dan isi akun admin:
+
+   ```bash
+   npm run db:migrate -- --name init
+   npm run db:seed
+   ```
+
+4. Jalankan aplikasi pada port 3010:
+
+   ```bash
+   npm run dev
+   ```
+
+Validasi tambahan: `npm run db:generate`, `npm run typecheck`, `npm run lint`, dan `npm run build`.
+
+Seed membuat atau memperbarui satu akun admin berdasarkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD`. Password disimpan sebagai hash bcrypt. File `.env` dan folder `uploads/` tidak dilacak Git.
