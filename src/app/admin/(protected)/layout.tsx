@@ -28,6 +28,12 @@ export default async function ProtectedAdminLayout({
             >
               Technologies
             </Link>
+            <Link
+              className="text-slate-700 hover:underline"
+              href="/admin/projects"
+            >
+              Projects
+            </Link>
           </nav>
           <form action={logoutAction}>
             <button
