@@ -20,7 +20,7 @@ export default async function NewProjectPage() {
         Tambah project
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        Upload thumbnail dan galeri akan tersedia pada tahap berikutnya.
+        Setelah project dibuat, buka halaman edit untuk mengelola media.
       </p>
       <ProjectForm
         mode="create"

@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
 import { projectRouteIdSchema } from "@/lib/validation/project";
 import { ProjectForm } from "../../project-form";
+import { ProjectMediaManager } from "../../project-media-manager";
 
 export default async function EditProjectPage({
   params,
@@ -21,7 +22,19 @@ export default async function EditProjectPage({
   const [project, technologies] = await Promise.all([
     prisma.project.findUnique({
       where: { id: parsedId.data },
-      include: { technologies: { select: { technologyId: true } } },
+      include: {
+        technologies: { select: { technologyId: true } },
+        images: {
+          orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+          select: {
+            id: true,
+            imageUrl: true,
+            captionIdn: true,
+            captionEn: true,
+            sortOrder: true,
+          },
+        },
+      },
     }),
     prisma.technology.findMany({
       orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
@@ -42,7 +55,7 @@ export default async function EditProjectPage({
         Edit project
       </h1>
       <p className="mt-2 text-sm text-slate-600">
-        Thumbnail dan galeri gambar tidak diubah pada tahap ini.
+        Kelola konten dan media project pada halaman ini.
       </p>
       <ProjectForm
         initialValues={{
@@ -67,6 +80,12 @@ export default async function EditProjectPage({
         }}
         mode="edit"
         technologies={technologies}
+      />
+      <ProjectMediaManager
+        images={project.images}
+        projectId={project.id}
+        projectTitle={project.titleIdn}
+        thumbnailUrl={project.thumbnailUrl}
       />
     </section>
   );

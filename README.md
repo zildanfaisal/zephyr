@@ -29,3 +29,5 @@ Validasi tambahan: `npm run db:generate`, `npm run typecheck`, `npm run lint`, d
 Seed membuat atau memperbarui satu akun admin berdasarkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD`. Password disimpan sebagai hash bcrypt. File `.env` dan folder `uploads/` tidak dilacak Git.
 
 Login admin tersedia di `/admin/login`; sesi JWT dikelola Auth.js. Percobaan gagal dibatasi hingga lima kali per email selama 15 menit. Pembatas ini disimpan di memori proses, sesuai konfigurasi satu service aplikasi pada deployment saat ini.
+
+Thumbnail dan gambar galeri project disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Format yang diterima JPG, PNG, dan WebP dengan ukuran maksimal 2 MB per gambar.

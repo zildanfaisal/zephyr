@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { requireAdmin } from "@/lib/auth-guard";
+import { deleteStoredUploads } from "@/lib/uploads";
 import {
   createProjectSchema,
   deleteProjectSchema,
@@ -200,8 +201,18 @@ export async function deleteProjectAction(
     };
   }
 
+  let deletedProject: {
+    thumbnailUrl: string | null;
+    images: { imageUrl: string }[];
+  };
   try {
-    await prisma.project.delete({ where: { id: parsed.data.id } });
+    deletedProject = await prisma.project.delete({
+      where: { id: parsed.data.id },
+      select: {
+        thumbnailUrl: true,
+        images: { select: { imageUrl: true } },
+      },
+    });
   } catch (error) {
     if (isPrismaError(error, "P2025")) {
       return { error: "Project tidak ditemukan. Muat ulang halaman." };
@@ -210,6 +221,10 @@ export async function deleteProjectAction(
     throw error;
   }
 
+  await deleteStoredUploads([
+    deletedProject.thumbnailUrl,
+    ...deletedProject.images.map((image) => image.imageUrl),
+  ]);
   revalidateProjectPages();
   return { success: "Project berhasil dihapus." };
 }
