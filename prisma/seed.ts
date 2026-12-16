@@ -3,7 +3,7 @@ import { prisma } from "../src/lib/db";
 
 async function main(): Promise<void> {
   try {
-    const email = process.env.ADMIN_EMAIL?.trim();
+    const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
     const password = process.env.ADMIN_PASSWORD;
 
     if (!email || !password) {
