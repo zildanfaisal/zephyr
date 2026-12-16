@@ -1,0 +1,55 @@
+{
+  "Navigation": {
+    "main": "Navigasi utama",
+    "projects": "Project",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "changeLanguage": "Ganti bahasa",
+    "changeTheme": "Ganti tema"
+  },
+  "Theme": {
+    "button": "Tema",
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  },
+  "Home": {
+    "heroFallback": "Fullstack Web Developer",
+    "viewProjects": "Lihat project",
+    "downloadCv": "Unduh CV",
+    "projectsTitle": "Project",
+    "aboutTitle": "Tentang",
+    "experienceTitle": "Pengalaman",
+    "technologyTitle": "Tech stack",
+    "contactTitle": "Kontak",
+    "now": "Sekarang",
+    "categories": {
+      "FRONTEND": "Frontend",
+      "BACKEND": "Backend",
+      "DATABASE": "Database",
+      "TOOLS": "Tools"
+    },
+    "whatsapp": "WhatsApp",
+    "featured": "Pilihan"
+  },
+  "Project": {
+    "backToProjects": "Kembali ke project",
+    "role": "Peran",
+    "technologies": "Teknologi",
+    "gallery": "Galeri",
+    "demo": "Lihat demo",
+    "repository": "Repository",
+    "imageAlt": "Gambar project"
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak tersedia.",
+    "backHome": "Kembali ke beranda"
+  },
+  "Metadata": {
+    "homeTitle": "Portofolio",
+    "description": "Portofolio Zildan, Fullstack Web Developer.",
+    "projectDescription": "Detail project dari portofolio Zildan.",
+    "notFoundTitle": "Project tidak ditemukan"
+  }
+}

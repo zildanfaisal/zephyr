@@ -1,0 +1,55 @@
+{
+  "Navigation": {
+    "main": "Main navigation",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "changeLanguage": "Change language",
+    "changeTheme": "Change theme"
+  },
+  "Theme": {
+    "button": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "Home": {
+    "heroFallback": "Fullstack Web Developer",
+    "viewProjects": "View projects",
+    "downloadCv": "Download CV",
+    "projectsTitle": "Projects",
+    "aboutTitle": "About",
+    "experienceTitle": "Experience",
+    "technologyTitle": "Tech stack",
+    "contactTitle": "Contact",
+    "now": "Now",
+    "categories": {
+      "FRONTEND": "Frontend",
+      "BACKEND": "Backend",
+      "DATABASE": "Database",
+      "TOOLS": "Tools"
+    },
+    "whatsapp": "WhatsApp",
+    "featured": "Featured"
+  },
+  "Project": {
+    "backToProjects": "Back to projects",
+    "role": "Role",
+    "technologies": "Technologies",
+    "gallery": "Gallery",
+    "demo": "View demo",
+    "repository": "Repository",
+    "imageAlt": "Project image"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for is unavailable.",
+    "backHome": "Back to home"
+  },
+  "Metadata": {
+    "homeTitle": "Portfolio",
+    "description": "Zildan's portfolio, Fullstack Web Developer.",
+    "projectDescription": "Project details from Zildan's portfolio.",
+    "notFoundTitle": "Project not found"
+  }
+}
