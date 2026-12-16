@@ -3,12 +3,23 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { MAX_IMAGE_BYTES, uploadFilenameSchema } from "@/lib/validation/upload";
+import {
+  MAX_IMAGE_BYTES,
+  MAX_PDF_BYTES,
+  uploadFilenameSchema,
+} from "@/lib/validation/upload";
 
 type DetectedImage = {
   mimeType: "image/jpeg" | "image/png" | "image/webp";
   extension: "jpg" | "png" | "webp";
 };
+
+export type InspectedPdf = {
+  bytes: Buffer;
+  extension: "pdf";
+};
+
+type UploadExtension = DetectedImage["extension"] | InspectedPdf["extension"];
 
 export type InspectedImage = DetectedImage & {
   bytes: Buffer;
@@ -16,6 +27,10 @@ export type InspectedImage = DetectedImage & {
 
 export type ImageInspection =
   | { success: true; image: InspectedImage }
+  | { success: false; error: string };
+
+export type PdfInspection =
+  | { success: true; pdf: InspectedPdf }
   | { success: false; error: string };
 
 function isNodeError(error: unknown): error is NodeJS.ErrnoException {
@@ -115,14 +130,52 @@ export async function inspectImageUpload(
   };
 }
 
-export async function saveImageUpload(image: InspectedImage): Promise<string> {
-  const filename = `${randomUUID()}.${image.extension}`;
+export async function inspectPdfUpload(file: File): Promise<PdfInspection> {
+  if (file.size === 0) {
+    return { success: false, error: "File CV kosong." };
+  }
+  if (file.size > MAX_PDF_BYTES) {
+    return { success: false, error: "Ukuran CV maksimal 5 MB." };
+  }
+
+  const bytes = Buffer.from(await file.arrayBuffer());
+  if (bytes.length !== file.size) {
+    return { success: false, error: "Isi file CV tidak dapat dibaca." };
+  }
+
+  const hasPdfHeader = bytes.subarray(0, 5).toString("ascii") === "%PDF-";
+  const hasPdfEndMarker = bytes
+    .subarray(Math.max(0, bytes.length - 1024))
+    .toString("latin1")
+    .includes("%%EOF");
+  if (!hasPdfHeader || !hasPdfEndMarker) {
+    return {
+      success: false,
+      error: "Isi file tidak cocok dengan dokumen PDF.",
+    };
+  }
+
+  if (file.type && file.type.toLowerCase() !== "application/pdf") {
+    return {
+      success: false,
+      error: "Tipe file tidak cocok dengan isi dokumen PDF.",
+    };
+  }
+
+  return { success: true, pdf: { bytes, extension: "pdf" } };
+}
+
+async function saveUpload(
+  bytes: Buffer,
+  extension: UploadExtension,
+): Promise<string> {
+  const filename = `${randomUUID()}.${extension}`;
   const directory = uploadDirectory();
   const fullPath = path.join(/*turbopackIgnore: true*/ directory, filename);
 
   await mkdir(directory, { recursive: true, mode: 0o750 });
   try {
-    await writeFile(fullPath, image.bytes, { flag: "wx", mode: 0o640 });
+    await writeFile(fullPath, bytes, { flag: "wx", mode: 0o640 });
   } catch (error) {
     if (!isNodeError(error) || error.code !== "EEXIST") {
       await removeFilePath(fullPath);
@@ -131,6 +184,14 @@ export async function saveImageUpload(image: InspectedImage): Promise<string> {
   }
 
   return `/api/uploads/${filename}`;
+}
+
+export async function saveImageUpload(image: InspectedImage): Promise<string> {
+  return saveUpload(image.bytes, image.extension);
+}
+
+export async function savePdfUpload(pdf: InspectedPdf): Promise<string> {
+  return saveUpload(pdf.bytes, pdf.extension);
 }
 
 function getManagedFilename(imageUrl: string): string | null {
@@ -151,7 +212,7 @@ async function removeFilePath(fullPath: string): Promise<void> {
       return;
     }
 
-    console.error("Failed to remove project image upload.", {
+    console.error("Failed to remove uploaded file.", {
       path: fullPath,
       error,
     });
@@ -184,7 +245,7 @@ export async function deleteStoredUpload(
       return;
     }
 
-    console.error("Failed to remove project image upload.", {
+    console.error("Failed to remove uploaded file.", {
       filename,
       error,
     });

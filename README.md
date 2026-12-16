@@ -30,4 +30,4 @@ Seed membuat atau memperbarui satu akun admin berdasarkan `ADMIN_EMAIL` dan `ADM
 
 Login admin tersedia di `/admin/login`; sesi JWT dikelola Auth.js. Percobaan gagal dibatasi hingga lima kali per email selama 15 menit. Pembatas ini disimpan di memori proses, sesuai konfigurasi satu service aplikasi pada deployment saat ini.
 
-Thumbnail dan gambar galeri project disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Format yang diterima JPG, PNG, dan WebP dengan ukuran maksimal 2 MB per gambar.
+Thumbnail, gambar galeri, dan foto profile disimpan di direktori `UPLOAD_DIR` (default `./uploads`), bukan di `public/`. Gambar JPG, PNG, dan WebP dibatasi 2 MB; CV PDF dibatasi 5 MB. File diperiksa dari isinya sebelum disimpan.

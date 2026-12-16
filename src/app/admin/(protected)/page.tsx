@@ -7,8 +7,8 @@ export default async function AdminHomePage() {
     <section>
       <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
       <p className="mt-2 text-slate-600">
-        Gunakan menu Technologies dan Projects untuk mengelola konten
-        portfolio.
+        Gunakan menu admin untuk mengelola profile, pengalaman, teknologi, dan
+        project.
       </p>
     </section>
   );

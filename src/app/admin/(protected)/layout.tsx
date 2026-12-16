@@ -34,6 +34,18 @@ export default async function ProtectedAdminLayout({
             >
               Projects
             </Link>
+            <Link
+              className="text-slate-700 hover:underline"
+              href="/admin/experiences"
+            >
+              Experiences
+            </Link>
+            <Link
+              className="text-slate-700 hover:underline"
+              href="/admin/profile"
+            >
+              Profile
+            </Link>
           </nav>
           <form action={logoutAction}>
             <button

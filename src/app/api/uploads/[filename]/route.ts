@@ -29,7 +29,9 @@ export async function GET(
     ? "image/png"
     : filename.endsWith(".webp")
       ? "image/webp"
-      : "image/jpeg";
+      : filename.endsWith(".pdf")
+        ? "application/pdf"
+        : "image/jpeg";
 
   return new Response(new Uint8Array(bytes), {
     headers: {
@@ -37,6 +39,9 @@ export async function GET(
       "Content-Length": String(bytes.length),
       "Content-Security-Policy": "default-src 'none'; sandbox",
       "Content-Type": contentType,
+      ...(contentType === "application/pdf"
+        ? { "Content-Disposition": 'attachment; filename="cv.pdf"' }
+        : {}),
       "X-Content-Type-Options": "nosniff",
     },
   });

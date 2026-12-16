@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+export const MAX_PDF_BYTES = 5 * 1024 * 1024;
 
 const formId = z
   .string()
@@ -20,6 +21,15 @@ const imageFile = z
     (file) => file.size <= MAX_IMAGE_BYTES,
     "Ukuran gambar maksimal 2 MB.",
   );
+
+const pdfFile = z
+  .custom<File>(
+    (value): value is File =>
+      typeof File !== "undefined" && value instanceof File,
+    { message: "Pilih file CV dalam format PDF." },
+  )
+  .refine((file) => file.size > 0, "File CV kosong.")
+  .refine((file) => file.size <= MAX_PDF_BYTES, "Ukuran CV maksimal 5 MB.");
 
 const optionalCaption = z
   .union([z.literal(""), z.string().trim().max(191)])
@@ -64,8 +74,14 @@ export const deleteProjectImageSchema = z.object({
   imageId: formId,
 });
 
+export const profilePhotoUploadSchema = z.object({ file: imageFile });
+export const profileCvUploadSchema = z.object({ file: pdfFile });
+export const removeProfileMediaSchema = z.object({
+  mediaType: z.enum(["photo", "cv"]),
+});
+
 export const uploadFilenameSchema = z
   .string()
   .regex(
-    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:jpg|png|webp)$/,
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.(?:jpg|png|webp|pdf)$/,
   );
