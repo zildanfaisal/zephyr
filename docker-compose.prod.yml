@@ -1,0 +1,71 @@
+name: zephyr-prod
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env.production}
+      MARIADB_DATABASE: ${DB_NAME:?Set DB_NAME in .env.production}
+      MARIADB_USER: ${DB_USER:?Set DB_USER in .env.production}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrator
+    environment:
+      DATABASE_URL: mysql://${DB_USER:?Set DB_USER in .env.production}:${DB_PASSWORD:?Set DB_PASSWORD in .env.production}@db:3306/${DB_NAME:?Set DB_NAME in .env.production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in .env.production}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env.production}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: mysql://${DB_USER:?Set DB_USER in .env.production}:${DB_PASSWORD:?Set DB_PASSWORD in .env.production}@db:3306/${DB_NAME:?Set DB_NAME in .env.production}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env.production}
+      AUTH_URL: ${AUTH_URL:?Set AUTH_URL in .env.production}
+      AUTH_TRUST_HOST: "true"
+      SITE_URL: ${SITE_URL:?Set SITE_URL in .env.production}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/admin/login').then((response) => process.exit(response.status === 200 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  uploads:
