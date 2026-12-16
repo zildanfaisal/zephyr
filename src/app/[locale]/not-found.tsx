@@ -5,7 +5,11 @@ export default async function LocaleNotFound() {
   const t = await getTranslations("NotFound");
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl items-center px-6 py-24">
+    <main
+      className="mx-auto flex min-h-screen max-w-5xl items-center px-6 py-24"
+      id="main-content"
+      tabIndex={-1}
+    >
       <section>
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">
           404

@@ -14,7 +14,12 @@ export default function AdminRootLayout({
 }) {
   return (
     <html className="h-full antialiased" lang="id">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <a className="skip-link" href="#main-content">
+          Lewati ke konten utama
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

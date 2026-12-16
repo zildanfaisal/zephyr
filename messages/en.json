@@ -5,7 +5,8 @@
     "about": "About",
     "contact": "Contact",
     "changeLanguage": "Change language",
-    "changeTheme": "Change theme"
+    "changeTheme": "Change theme",
+    "skipToMain": "Skip to main content"
   },
   "Theme": {
     "button": "Theme",

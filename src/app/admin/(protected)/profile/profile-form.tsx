@@ -19,7 +19,7 @@ export type ProfileFormValues = {
 };
 
 const inputClassName =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+  "mt-1 w-full rounded-md border border-slate-500 px-3 py-2 text-sm";
 
 function ActionFeedback({ state }: { state: ProfileActionState | undefined }) {
   if (!state?.error && !state?.success) {
@@ -79,40 +79,37 @@ export function ProfileForm({
           <FieldError messages={state?.fieldErrors?.fullName} />
         </div>
 
-        <div className="mt-6 border-b border-slate-200">
-          <div aria-label="Bahasa konten" className="flex gap-4" role="tablist">
-            <button
-              aria-controls="profile-panel-id"
-              aria-selected={activeLanguage === "id"}
-              className={`border-b-2 px-1 pb-2 text-sm ${activeLanguage === "id" ? "border-blue-800 font-medium" : "border-transparent text-slate-600"}`}
-              id="profile-tab-id"
-              onClick={() => setActiveLanguage("id")}
-              role="tab"
-              type="button"
-            >
+        <fieldset className="mt-6 border-b border-slate-200 pb-3">
+          <legend className="text-sm font-medium">Bahasa konten</legend>
+          <div className="mt-2 flex gap-4">
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                checked={activeLanguage === "id"}
+                className="accent-blue-800"
+                name="profile-content-language"
+                onChange={() => setActiveLanguage("id")}
+                type="radio"
+                value="id"
+              />
               Indonesia
-            </button>
-            <button
-              aria-controls="profile-panel-en"
-              aria-selected={activeLanguage === "en"}
-              className={`border-b-2 px-1 pb-2 text-sm ${activeLanguage === "en" ? "border-blue-800 font-medium" : "border-transparent text-slate-600"}`}
-              id="profile-tab-en"
-              onClick={() => setActiveLanguage("en")}
-              role="tab"
-              type="button"
-            >
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                checked={activeLanguage === "en"}
+                className="accent-blue-800"
+                name="profile-content-language"
+                onChange={() => setActiveLanguage("en")}
+                type="radio"
+                value="en"
+              />
               English
-            </button>
+            </label>
           </div>
-        </div>
+        </fieldset>
 
         <div
-          aria-labelledby="profile-tab-id"
           className="mt-4 space-y-4"
           hidden={activeLanguage !== "id"}
-          id="profile-panel-id"
-          role="tabpanel"
-          tabIndex={0}
         >
           <div>
             <label className="block text-sm font-medium" htmlFor="headlineIdn">
@@ -146,12 +143,8 @@ export function ProfileForm({
         </div>
 
         <div
-          aria-labelledby="profile-tab-en"
           className="mt-4 space-y-4"
           hidden={activeLanguage !== "en"}
-          id="profile-panel-en"
-          role="tabpanel"
-          tabIndex={0}
         >
           <div>
             <label className="block text-sm font-medium" htmlFor="headlineEn">

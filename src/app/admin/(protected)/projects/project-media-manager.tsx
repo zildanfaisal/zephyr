@@ -52,7 +52,7 @@ function FieldError({ messages }: { messages?: string[] }) {
 }
 
 const inputClassName =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+  "mt-1 w-full rounded-md border border-slate-500 px-3 py-2 text-sm";
 const imageAccept = ".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp";
 
 function ThumbnailForm({
@@ -107,7 +107,7 @@ function ThumbnailForm({
         </div>
         <ActionFeedback state={state} />
         <button
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={pending}
           type="submit"
         >
@@ -229,7 +229,7 @@ function GalleryImageCard({
   return (
     <li className="rounded-lg border p-5">
       <Image
-        alt={image.captionIdn || `Gambar galeri ${projectTitle}`}
+        alt={image.captionIdn || image.captionEn || `Gambar galeri ${projectTitle}`}
         className="max-h-72 w-auto rounded-md border object-contain"
         height={450}
         src={image.imageUrl}
@@ -293,7 +293,7 @@ function GalleryImageCard({
         </div>
         <ActionFeedback state={metadataState} />
         <button
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={metadataPending}
           type="submit"
         >
@@ -324,7 +324,7 @@ function GalleryImageCard({
         <FieldError messages={replaceState?.fieldErrors?.file} />
         <ActionFeedback state={replaceState} />
         <button
-          className="mt-3 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="mt-3 rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={replacePending}
           type="submit"
         >

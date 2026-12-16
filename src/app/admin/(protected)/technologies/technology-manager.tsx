@@ -33,7 +33,7 @@ const categoryLabels: Record<TechnologyCategory, string> = {
 };
 
 const inputClassName =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+  "mt-1 w-full rounded-md border border-slate-500 px-3 py-2 text-sm";
 
 function ActionFeedback({ state }: { state: TechnologyActionState | undefined }) {
   if (!state?.error && !state?.success) {
@@ -236,7 +236,7 @@ function TechnologyRow({ technology }: { technology: TechnologyListItem }) {
         </p>
         <ActionFeedback state={updateState} />
         <button
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={updatePending}
           type="submit"
         >

@@ -13,13 +13,22 @@ export async function PublicHeader({ name }: { name: string }) {
           {name}
         </Link>
         <nav aria-label={t("main")} className="flex items-center gap-4 text-sm">
-          <a className="hover:text-accent" href="#projects">
+          <a
+            className="font-medium hover:text-accent"
+            href="#projects"
+          >
             {t("projects")}
           </a>
-          <a className="hover:text-accent" href="#about">
+          <a
+            className="font-medium hover:text-accent"
+            href="#about"
+          >
             {t("about")}
           </a>
-          <a className="hover:text-accent" href="#contact">
+          <a
+            className="font-medium hover:text-accent"
+            href="#contact"
+          >
             {t("contact")}
           </a>
         </nav>

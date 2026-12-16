@@ -48,7 +48,10 @@ export default async function EditProjectPage({
 
   return (
     <section>
-      <Link className="text-sm text-blue-800 hover:underline" href="/admin/projects">
+      <Link
+        className="text-sm text-blue-800 underline underline-offset-4"
+        href="/admin/projects"
+      >
         Kembali ke Projects
       </Link>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">

@@ -42,7 +42,7 @@ function FieldError({ messages }: { messages?: string[] }) {
 }
 
 const inputClassName =
-  "mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm";
+  "mt-1 w-full rounded-md border border-slate-500 px-3 py-2 text-sm";
 
 function ProfilePhotoManager({ photoUrl }: { photoUrl: string | null }) {
   const [uploadState, uploadAction, uploadPending] = useActionState(
@@ -87,7 +87,7 @@ function ProfilePhotoManager({ photoUrl }: { photoUrl: string | null }) {
         <FieldError messages={uploadState?.fieldErrors?.file} />
         <ActionFeedback state={uploadState} />
         <button
-          className="mt-3 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="mt-3 rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={uploadPending}
           type="submit"
         >
@@ -157,7 +157,7 @@ function ProfileCvManager({ cvUrl }: { cvUrl: string | null }) {
         <FieldError messages={uploadState?.fieldErrors?.file} />
         <ActionFeedback state={uploadState} />
         <button
-          className="mt-3 rounded-md border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-60"
+          className="mt-3 rounded-md border border-slate-500 px-4 py-2 text-sm font-medium disabled:opacity-60"
           disabled={uploadPending}
           type="submit"
         >

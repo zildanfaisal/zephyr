@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
         <Link
           aria-current={locale === option ? "page" : undefined}
           aria-label={`${t("changeLanguage")}: ${option.toUpperCase()}`}
-          className={`rounded px-2 py-1 text-sm ${
+          className={`rounded px-2 py-1 text-sm font-medium ${
             locale === option
               ? "bg-foreground text-background"
               : "text-muted hover:text-foreground"

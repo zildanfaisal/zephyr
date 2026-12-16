@@ -10,7 +10,7 @@ export function ThemeSelector() {
   return (
     <select
       aria-label={t("button")}
-      className="rounded-md border border-foreground/20 bg-background px-2 py-1.5 text-sm text-foreground"
+      className="rounded-md border border-muted bg-background px-2 py-1.5 text-sm text-foreground"
       onChange={(event) => setTheme(event.target.value)}
       value={theme ?? "system"}
     >

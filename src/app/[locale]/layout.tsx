@@ -67,7 +67,10 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages({ locale });
+  const [messages, t] = await Promise.all([
+    getMessages({ locale }),
+    getTranslations({ locale, namespace: "Navigation" }),
+  ]);
 
   return (
     <html
@@ -77,7 +80,12 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <a className="skip-link" href="#main-content">
+              {t("skipToMain")}
+            </a>
+            {children}
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

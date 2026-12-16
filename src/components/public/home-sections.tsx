@@ -53,7 +53,11 @@ export async function HomeSections({
             {t("viewProjects")}
           </a>
           {data.profile?.cvUrl && (
-            <a className="font-medium text-accent hover:underline" download href={data.profile.cvUrl}>
+            <a
+              className="font-medium text-accent hover:underline"
+              download
+              href={data.profile.cvUrl}
+            >
               {t("downloadCv")}
             </a>
           )}
@@ -173,14 +177,17 @@ export async function HomeSections({
           </h2>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
             <li>
-              <a className="text-accent hover:underline" href={`mailto:${data.profile.email}`}>
+              <a
+                className="font-medium text-accent hover:underline"
+                href={`mailto:${data.profile.email}`}
+              >
                 {data.profile.email}
               </a>
             </li>
             {data.profile.githubUrl && (
               <li>
                 <a
-                  className="text-accent hover:underline"
+                  className="font-medium text-accent hover:underline"
                   href={data.profile.githubUrl}
                   rel="noreferrer"
                   target="_blank"
@@ -192,7 +199,7 @@ export async function HomeSections({
             {data.profile.linkedinUrl && (
               <li>
                 <a
-                  className="text-accent hover:underline"
+                  className="font-medium text-accent hover:underline"
                   href={data.profile.linkedinUrl}
                   rel="noreferrer"
                   target="_blank"
@@ -204,7 +211,7 @@ export async function HomeSections({
             {whatsappNumber && (
               <li>
                 <a
-                  className="text-accent hover:underline"
+                  className="font-medium text-accent hover:underline"
                   href={`https://wa.me/${whatsappNumber}`}
                   rel="noreferrer"
                   target="_blank"

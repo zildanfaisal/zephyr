@@ -59,7 +59,7 @@ function ExperienceRow({ experience }: { experience: ExperienceItem }) {
         </div>
         <div className="flex gap-3">
           <Link
-            className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-md border border-slate-500 px-3 py-2 text-sm"
             href={`/admin/experiences/${experience.id}/edit`}
           >
             Edit

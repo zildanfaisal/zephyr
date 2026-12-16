@@ -54,7 +54,11 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <>
       <PublicHeader name={data.profile?.fullName ?? "Zildan"} />
-      <main className="mx-auto max-w-[1040px] space-y-24 px-6 pb-20">
+      <main
+        className="mx-auto max-w-[1040px] space-y-24 px-6 pb-20"
+        id="main-content"
+        tabIndex={-1}
+      >
         <HomeSections data={data} locale={locale} />
       </main>
     </>

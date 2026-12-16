@@ -100,8 +100,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <PublicHeader name={profile?.fullName ?? "Zildan"} />
-      <main className="mx-auto max-w-[1040px] px-6 pb-20 pt-10">
-        <Link className="text-sm font-medium text-accent hover:underline" href="/">
+      <main
+        className="mx-auto max-w-[1040px] px-6 pb-20 pt-10"
+        id="main-content"
+        tabIndex={-1}
+      >
+        <Link
+          className="text-sm font-medium text-accent hover:underline"
+          href="/"
+        >
           ← {t("backToProjects")}
         </Link>
         <article className="mt-8">
@@ -158,7 +165,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <div className="flex flex-col items-start gap-3">
                   {project.demoUrl && (
                     <a
-                      className="text-accent hover:underline"
+                      className="font-medium text-accent hover:underline"
                       href={project.demoUrl}
                       rel="noreferrer"
                       target="_blank"
@@ -168,7 +175,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   )}
                   {project.repoUrl && (
                     <a
-                      className="text-accent hover:underline"
+                      className="font-medium text-accent hover:underline"
                       href={project.repoUrl}
                       rel="noreferrer"
                       target="_blank"

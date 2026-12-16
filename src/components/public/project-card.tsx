@@ -20,7 +20,7 @@ export async function ProjectCard({
 
   return (
     <Link
-      className="group grid gap-5 rounded-xl border border-foreground/10 p-4 transition-colors hover:border-accent/60 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-6"
+      className="group grid gap-5 rounded-xl border border-foreground/50 p-4 transition-colors hover:border-accent/60 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] sm:items-center sm:gap-8 sm:p-6"
       href={`/projects/${project.slug}`}
     >
       {project.thumbnailUrl && (

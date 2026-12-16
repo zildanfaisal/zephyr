@@ -49,7 +49,7 @@ export default async function ProtectedAdminLayout({
           </nav>
           <form action={logoutAction}>
             <button
-              className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-md border border-slate-500 px-3 py-2 text-sm"
               type="submit"
             >
               Keluar
@@ -57,7 +57,9 @@ export default async function ProtectedAdminLayout({
           </form>
         </div>
       </header>
-      <main className="py-8">{children}</main>
+      <main className="py-8" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
     </div>
   );
 }

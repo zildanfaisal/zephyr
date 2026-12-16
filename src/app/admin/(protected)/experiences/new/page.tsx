@@ -7,7 +7,10 @@ export default async function NewExperiencePage() {
 
   return (
     <section>
-      <Link className="text-sm text-blue-800 hover:underline" href="/admin/experiences">
+      <Link
+        className="text-sm text-blue-800 underline underline-offset-4"
+        href="/admin/experiences"
+      >
         Kembali ke Experiences
       </Link>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">
